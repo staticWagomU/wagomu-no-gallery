@@ -16,6 +16,15 @@
 			"bucket_name": "wagomu-no-gallery-media","preview_bucket_name": "wagomu-no-gallery-media",
 		},
 	],
+	// Astro sessions (injected by @astrojs/cloudflare). Pinned by id because an
+	// id-less SESSION binding makes wrangler try to create the namespace on every
+	// deploy, which fails once it exists.
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "696d5aeeca0d4f6688248da8694c8316",
+		},
+	],
 	// Worker Loader for plugin sandboxing
 	"worker_loaders": [
 		{
