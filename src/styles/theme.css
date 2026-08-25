@@ -25,8 +25,18 @@
 */
 
 :root {
-}
-
-.nav-admin {
-	margin-inline-start: var(--spacing-5);
+	--color-bg: light-dark(#f1f4e0, #4b6158);
+	--color-bg-subtle: light-dark(#e8ecd3, #3f554d);
+	--color-text: light-dark(#333333, #e8eae6);
+	--color-text-secondary: light-dark(#6b6b6b, #c5cac4);
+	--color-muted: light-dark(#6b6b6b, #c5cac4);
+	--color-border: light-dark(rgba(46, 77, 23, 0.18), rgba(241, 244, 224, 0.18));
+	--color-border-subtle: light-dark(rgba(46, 77, 23, 0.12), rgba(241, 244, 224, 0.12));
+	--color-surface: light-dark(#fbfcf3, #55705f);
+	--color-brand: light-dark(#2e4d17, #f1f4e0);
+	--color-brand-hover: light-dark(#6a994e, #8bc34a);
+	--color-on-brand: light-dark(#f1f4e0, #243617);
+	--color-brand-ring: light-dark(rgba(106, 153, 78, 0.28), rgba(139, 195, 74, 0.28));
+	--shadow-sm: 0 2px 10px light-dark(rgba(46, 77, 23, 0.08), rgba(0, 0, 0, 0.22));
+	--shadow-lg: 0 12px 32px light-dark(rgba(46, 77, 23, 0.16), rgba(0, 0, 0, 0.34));
 }

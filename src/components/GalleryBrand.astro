@@ -1,0 +1,114 @@
+---
+interface Props {
+	heading?: "h1" | "p";
+}
+
+const { heading = "h1" } = Astro.props;
+const label = "輪ごむのギャラリー";
+---
+
+<header class="gallery-brand" aria-label={label}>
+	<a href="/" class="gallery-brand-link" aria-label={`${label} ホームへ`}>
+		<svg
+			class="gallery-brand-mark"
+			width="48"
+			height="47"
+			viewBox="0 0 48 47"
+			fill="none"
+			xmlns="http://www.w3.org/2000/svg"
+			aria-hidden="true"
+		>
+			<path
+				d="M3.125 12.7734C3.125 12.7734 10.485 18.7734 14.125 18.7734C17.765 18.7734 21.605 12.7734 24.965 12.7734C28.325 12.7734 30.845 18.7734 34.205 18.7734C37.565 18.7734 45.125 12.7734 45.125 12.7734"
+				stroke="currentColor"
+				stroke-width="6.25"
+				stroke-miterlimit="1.5"
+				stroke-linecap="round"
+				stroke-linejoin="round"></path>
+			<path
+				d="M3.125 31.7734H45.125"
+				stroke="currentColor"
+				stroke-width="6.25"
+				stroke-miterlimit="1.5"
+				stroke-linecap="round"
+				stroke-linejoin="round"></path>
+		</svg>
+		{
+			heading === "h1" ? (
+				<h1>{label}</h1>
+			) : (
+				<p class="gallery-brand-title">{label}</p>
+			)
+		}
+	</a>
+</header>
+
+<style>
+	.gallery-brand {
+		display: flex;
+		justify-content: center;
+		color: var(--color-brand);
+	}
+
+	.gallery-brand-link {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-4);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.gallery-brand-link:hover {
+		color: var(--color-brand-hover);
+	}
+
+	.gallery-brand-link:focus-visible {
+		border-radius: var(--radius);
+		outline: 3px solid var(--color-brand-ring);
+		outline-offset: var(--spacing-2);
+	}
+
+	.gallery-brand-mark {
+		flex: 0 0 auto;
+		width: 48px;
+		height: 47px;
+	}
+
+	.gallery-brand h1,
+	.gallery-brand-title {
+		margin: 0;
+		color: var(--color-text);
+		font-family: var(--font-heading);
+		font-size: 2.375rem;
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: 0;
+		transition: color var(--transition-fast);
+	}
+
+	.gallery-brand-link:hover h1,
+	.gallery-brand-link:hover .gallery-brand-title {
+		color: var(--color-brand-hover);
+	}
+
+	@media (max-width: 640px) {
+		.gallery-brand {
+			justify-content: flex-start;
+		}
+
+		.gallery-brand-link {
+			align-items: flex-start;
+			gap: var(--spacing-3);
+		}
+
+		.gallery-brand-mark {
+			width: 40px;
+			height: 39px;
+		}
+
+		.gallery-brand h1,
+		.gallery-brand-title {
+			font-size: 1.875rem;
+		}
+	}
+</style>
