@@ -5,9 +5,9 @@ description: Use the EmDash CLI to manage content, schema, media, and more. Use 
 
 # EmDash CLI
 
-The EmDash CLI (`emdash` or `ec`) manages EmDash CMS instances. Commands fall into two categories:
+The EmDash CLI (`emdash` or `em`) manages EmDash CMS instances. Commands fall into two categories:
 
-- **Local commands** — work directly on a SQLite file, no running server needed: `init`, `dev`, `seed`, `export-seed`, `auth secret`
+- **Local commands** — work directly on a SQLite file, no running server needed: `init`, `seed`, `export-seed`
 - **Remote commands** — talk to a running EmDash instance via HTTP: `types`, `login`, `logout`, `whoami`, `content`, `schema`, `media`, `search`, `taxonomy`, `menu`
 
 ## Authentication
@@ -70,14 +70,11 @@ npx emdash login --url https://example.com -H "X-API-Key: secret123"
 
 ### Database Setup
 
-Migrations and seed application happen automatically inside the runtime — there's no separate init/seed step. Just start the dev server (or deploy) and the first request runs pending migrations and applies the bundled seed if the database is empty.
+Start the dev server with the project's Astro script. The first request runs pending migrations in the default auto mode. The setup wizard lets the administrator opt into sample content.
 
 ```bash
-# Start dev server (runs migrations, applies seed on empty DB, starts Astro)
-npx emdash dev
-
-# Start dev server and generate types from remote
-npx emdash dev --types
+# Start Astro and generate collection types
+pnpm dev
 
 # Export an existing database as a seed file
 # (the runtime auto-discovers .emdash/seed.json on first boot;
@@ -113,9 +110,6 @@ npx emdash whoami
 
 # Logout
 npx emdash logout
-
-# Generate auth secret for deployment
-npx emdash auth secret
 ```
 
 ### Content CRUD

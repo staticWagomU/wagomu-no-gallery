@@ -48,11 +48,14 @@ A clean, minimal blog built with [EmDash](https://github.com/emdash-cms/emdash) 
 
 ```bash
 pnpm install
-pnpm bootstrap
 pnpm dev
 ```
 
+Open `http://localhost:4321/_emdash/admin` to complete the setup wizard on a fresh local D1 database.
+
 ## Deploying
+
+Before deploying the upgrade from EmDash 0.30 to 1.7, stop writes to the production D1 database, verify a recovery point, and apply the core migrations from the upgraded build. Follow the [EmDash core migration guide](https://docs.emdashcms.com/deployment/core-migrations/) to select the D1 target and review its migration status.
 
 ```bash
 pnpm deploy
